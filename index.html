@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elmansa | المنصة</title>
+
+    <!-- PWA Inline Manifest -->
+    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Elmansa%20%7C%20%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A9%22%2C%22short_name%22%3A%22Elmansa%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fplacehold.co%2F192x192%2F2563eb%2Fffffff%3Ftext%3DE%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fplacehold.co%2F512x512%2F2563eb%2Fffffff%3Ftext%3DE%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Elmansa">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            950: '#172554'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
+
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950">
+        <div class="w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8">
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center text-2xl font-black shadow-lg mb-3">
+                    E
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Elmansa</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="authSubtitle">سجّل دخولك أو أنشئ حساباً جديداً للمتابعة</p>
+            </div>
+
+            <!-- Inline Auth Alert Banner -->
+            <div id="auth-alert" class="hidden mb-4 px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2 border"></div>
+
+            <!-- Auth Tabs -->
+            <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-5">
+                <button type="button" id="tab-login" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition" data-i18n="loginTab">دخول</button>
+                <button type="button" id="tab-signup" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-i18n="signupTab">حساب جديد</button>
+                <button type="button" id="tab-forgot" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-i18n="forgotTab">استعادة</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="emailLabel">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="passwordLabel">كلمة المرور</label>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition" data-i18n="loginBtn">تسجيل الدخول</button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="nameLabel">الاسم الكامل</label>
+                    <input type="text" id="signup-name" required placeholder="أحمد محمد" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="emailLabel">البريد الإلكتروني</label>
+                    <input type="email" id="signup-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="passwordLabel">كلمة المرور</label>
+                    <input type="password" id="signup-password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition" data-i18n="signupBtn">إنشاء حساب جديد</button>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="forgot-form" class="hidden space-y-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="forgotDesc">أدخل بريدك الإلكتروني لإرسال رابط إعادة تعيين كلمة المرور.</p>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="emailLabel">البريد الإلكتروني</label>
+                    <input type="email" id="forgot-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition" data-i18n="sendResetBtn">إرسال رابط الاستعادة</button>
+            </form>
+
+            <!-- Language & Theme Toggles -->
+            <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <button type="button" id="auth-lang-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-globe text-brand-500"></i>
+                    <span id="auth-lang-label">English</span>
+                </button>
+                <button type="button" id="auth-theme-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-2 transition">
+                    <i id="auth-theme-icon" class="fa-solid fa-sun text-amber-400"></i>
+                    <span data-i18n="toggleTheme">تغيير المظهر</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+                <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center font-black text-base shadow-md">
+                        E
+                    </div>
+                    <span class="font-extrabold text-lg tracking-tight hidden sm:inline">Elmansa</span>
+                </button>
+
+                <nav class="flex items-center gap-1 sm:gap-1.5">
+                    <button type="button" data-view="feed" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="hidden sm:inline" data-i18n="navFeed">الرئيسية</span>
+                    </button>
+                    <button type="button" data-view="messenger" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-comments"></i>
+                        <span class="hidden sm:inline" data-i18n="navMessenger">الماسنجر</span>
+                    </button>
+                    <button type="button" data-view="profile" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-user"></i>
+                        <span class="hidden sm:inline" data-i18n="navProfile">حسابي</span>
+                    </button>
+                    <button type="button" data-view="settings" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-gear"></i>
+                        <span class="hidden sm:inline" data-i18n="navSettings">الإعدادات</span>
+                    </button>
+
+                    <!-- Notifications Bell -->
+                    <div class="relative" id="notif-wrapper">
+                        <button type="button" id="btn-notifications" class="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Notifications">
+                            <i class="fa-solid fa-bell text-lg"></i>
+                            <span id="notif-badge" class="hidden absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+                        </button>
+                        <div id="notif-dropdown" class="hidden absolute end-0 mt-2 w-80 max-w-[90vw] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl z-50 overflow-hidden">
+                            <div class="p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <h4 class="font-bold text-sm" data-i18n="notificationsTitle">الإشعارات</h4>
+                                <button type="button" id="btn-mark-all-read" class="text-[11px] font-bold text-brand-600 hover:text-brand-700 dark:text-brand-400 transition" data-i18n="markAllRead">تحديد الكل كمقروء</button>
+                            </div>
+                            <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Views -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5">
+
+            <!-- FEED VIEW -->
+            <section id="view-feed" class="view-section max-w-2xl mx-auto space-y-5">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <img id="composer-avatar" src="https://placehold.co/80x80/2563eb/ffffff?text=U" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="Avatar" class="w-11 h-11 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700">
+                        <div class="flex-1 min-w-0">
+                            <textarea id="post-text" rows="3" data-i18n-placeholder="postPlaceholder" placeholder="اكتب شيئاً لمشاركته مع الأعضاء..." class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none"></textarea>
+
+                            <!-- Video URL Input (Admin only) -->
+                            <div id="video-url-box" class="hidden mt-2">
+                                <input type="url" id="video-url-input" placeholder="https://www.youtube.com/watch?v=... أو رابط فيديو مباشر" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+
+                            <!-- Attachment Preview -->
+                            <div id="attachment-preview" class="hidden mt-3 p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <i id="attachment-icon" class="fa-solid fa-file text-brand-500 text-lg shrink-0"></i>
+                                    <span id="attachment-name" class="text-xs font-bold truncate">file</span>
+                                </div>
+                                <button type="button" id="btn-clear-attachment" class="text-rose-500 hover:text-rose-600 text-sm px-2 py-1">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+
+                            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                                <div id="admin-media-controls" class="hidden flex items-center gap-1.5 flex-wrap">
+                                    <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-bold flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-image"></i>
+                                        <span data-i18n="addImage">صورة</span>
+                                        <input type="file" id="input-image" accept="image/*" class="hidden">
+                                    </label>
+                                    <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-xs font-bold flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                        <span>PDF</span>
+                                        <input type="file" id="input-pdf" accept="application/pdf" class="hidden">
+                                    </label>
+                                    <button type="button" id="btn-toggle-video-url" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-video"></i>
+                                        <span data-i18n="addVideo">فيديو</span>
+                                    </button>
+                                </div>
+                                <div id="member-text-note" class="text-[11px] text-slate-400" data-i18n="memberTextOnly">النشر النصي متاح للأعضاء</div>
+
+                                <button type="button" id="btn-publish-post" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-md transition flex items-center gap-2 ms-auto">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span data-i18n="publishBtn">نشر</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="posts-container" class="space-y-4"></div>
+            </section>
+
+            <!-- MESSENGER VIEW -->
+            <section id="view-messenger" class="view-section hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 min-h-[70vh]">
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden flex flex-col">
+                        <div class="p-4 border-b border-slate-100 dark:border-slate-800">
+                            <h3 class="font-extrabold text-base flex items-center gap-2">
+                                <i class="fa-solid fa-users text-brand-500"></i>
+                                <span data-i18n="membersTitle">الأعضاء</span>
+                            </h3>
+                        </div>
+                        <div id="members-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 p-2 space-y-1"></div>
+                    </div>
+
+                    <div class="md:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden flex flex-col min-h-[450px]">
+                        <div id="chat-header" class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
+                            <div class="text-sm text-slate-400" data-i18n="selectMemberToChat">اختر عضواً من القائمة لبدء محادثة خاصة</div>
+                        </div>
+                        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50 dark:bg-slate-950/40"></div>
+                        <form id="chat-form" class="hidden p-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+                            <input type="text" id="chat-input" required data-i18n-placeholder="messagePlaceholder" placeholder="اكتب رسالتك الخاصة..." class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            <button type="submit" class="px-4 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span class="hidden sm:inline" data-i18n="sendBtn">إرسال</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE VIEW -->
+            <section id="view-profile" class="view-section hidden max-w-2xl mx-auto">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+                    <div class="relative h-44 sm:h-52 bg-gradient-to-r from-brand-600 to-indigo-600">
+                        <img id="profile-cover" src="https://placehold.co/900x300/1e293b/60a5fa?text=Elmansa" onerror="this.src='https://placehold.co/900x300/1e293b/60a5fa?text=Elmansa'" alt="Cover" class="w-full h-full object-cover">
+                        <label class="cursor-pointer absolute bottom-3 end-3 px-3 py-1.5 rounded-xl bg-black/60 hover:bg-black/80 text-white text-xs font-bold flex items-center gap-1.5 backdrop-blur transition">
+                            <i class="fa-solid fa-camera"></i>
+                            <span data-i18n="changeCover">تغيير الخلفية</span>
+                            <input type="file" id="input-cover-photo" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="px-5 pb-6">
+                        <div class="relative -mt-12 mb-4 flex items-end justify-between">
+                            <div class="relative">
+                                <img id="profile-avatar" src="https://placehold.co/150x150/2563eb/ffffff?text=U" onerror="this.src='https://placehold.co/150x150/2563eb/ffffff?text=U'" alt="Avatar" class="w-24 h-24 rounded-full object-cover border-4 border-white dark:border-slate-900 shadow-lg">
+                                <label class="cursor-pointer absolute bottom-0 end-0 w-8 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-md border-2 border-white dark:border-slate-900 transition">
+                                    <i class="fa-solid fa-camera text-xs"></i>
+                                    <input type="file" id="input-avatar-photo" accept="image/*" class="hidden">
+                                </label>
+                            </div>
+                            <span id="profile-role-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300">عضو</span>
+                        </div>
+
+                        <form id="profile-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="nameLabel">الاسم الكامل</label>
+                                <input type="text" id="profile-name-input" required class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="bioLabel">النبذة التعريفية</label>
+                                <textarea id="profile-bio-input" rows="3" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="px-6 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition" data-i18n="saveChanges">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section id="view-settings" class="view-section hidden max-w-2xl mx-auto space-y-5">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+                    <h3 class="font-extrabold text-base flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-brand-500"></i>
+                        <span data-i18n="preferencesTitle">التفضيلات العامة</span>
+                    </h3>
+
+                    <div class="flex items-center justify-between gap-4 py-2 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <p class="font-bold text-sm" data-i18n="languageSetting">اللغة (Language)</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="languageDesc">العربية أو الإنجليزية فقط</p>
+                        </div>
+                        <button type="button" id="settings-lang-btn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">English</button>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4 py-2">
+                        <div>
+                            <p class="font-bold text-sm" data-i18n="themeSetting">المظهر (Dark / Light)</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="themeDesc">تبديل بين الوضع الداكن والفاتح</p>
+                        </div>
+                        <button type="button" id="settings-theme-btn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-2 transition">
+                            <i id="settings-theme-icon" class="fa-solid fa-sun text-amber-400"></i>
+                            <span id="settings-theme-label" data-i18n="lightMode">فاتح</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm">
+                    <h3 class="font-extrabold text-base flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-lock text-brand-500"></i>
+                        <span data-i18n="changePasswordTitle">تغيير كلمة المرور</span>
+                    </h3>
+                    <form id="change-password-form" class="space-y-3">
+                        <input type="password" id="old-password" required data-i18n-placeholder="oldPasswordPlaceholder" placeholder="كلمة المرور الحالية" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                        <input type="password" id="new-password" required minlength="6" data-i18n-placeholder="newPasswordPlaceholder" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                        <button type="submit" class="px-5 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition" data-i18n="updatePasswordBtn">تحديث كلمة المرور</button>
+                    </form>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-sm text-rose-600 dark:text-rose-400" data-i18n="logoutTitle">تسجيل الخروج</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="logoutDesc">سيتم تعيين حالتك إلى أوفلاين</p>
+                    </div>
+                    <button type="button" id="btn-logout" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition" data-i18n="logoutBtn">خروج</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PWA Add to Home Screen Banner -->
+    <div id="pwa-banner" class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-4 sm:w-96 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-4">
+        <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center font-black text-lg shrink-0 shadow-md">
+                E
+            </div>
+            <div class="flex-1 min-w-0">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="pwaTitle">عاوز تضيف الموقع ده على الشاشة الرئيسية؟</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="pwaDesc">ثبّت منصة Elmansa عشان توصلها بضغطة واحدة زي التطبيقات.</p>
+                <div id="pwa-ios-guide" class="hidden mt-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed" data-i18n="pwaIosGuide">
+                    اضغط على زر المشاركة (Share) في المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية».
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                    <button type="button" id="btn-pwa-install" class="px-4 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition" data-i18n="pwaInstallBtn">إضافة</button>
+                    <button type="button" id="btn-pwa-later" class="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold transition" data-i18n="pwaLaterBtn">لاحقاً</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Toast Container -->
+    <div id="toast-container" class="fixed top-20 start-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- SYNCHRONOUS CORE APPLICATION SCRIPT (ZERO MODULE BLOCKING) -->
+    <script>
+        (function () {
+            "use strict";
+
+            // 1. Translations
+            const i18n = {
+                ar: {
+                    authSubtitle: "سجّل دخولك أو أنشئ حساباً جديداً للمتابعة",
+                    loginTab: "دخول",
+                    signupTab: "حساب جديد",
+                    forgotTab: "استعادة",
+                    emailLabel: "البريد الإلكتروني",
+                    passwordLabel: "كلمة المرور",
+                    nameLabel: "الاسم الكامل",
+                    bioLabel: "النبذة التعريفية",
+                    loginBtn: "تسجيل الدخول",
+                    signupBtn: "إنشاء حساب جديد",
+                    forgotDesc: "أدخل بريدك الإلكتروني لإرسال رابط إعادة تعيين كلمة المرور.",
+                    sendResetBtn: "إرسال رابط الاستعادة",
+                    toggleTheme: "تغيير المظهر",
+                    navFeed: "الرئيسية",
+                    navMessenger: "الماسنجر",
+                    navProfile: "حسابي",
+                    navSettings: "الإعدادات",
+                    postPlaceholder: "اكتب شيئاً لمشاركته مع الأعضاء...",
+                    addImage: "صورة",
+                    addVideo: "فيديو",
+                    memberTextOnly: "النشر النصي متاح للأعضاء",
+                    publishBtn: "نشر",
+                    downloadBtn: "تنزيل",
+                    membersTitle: "الأعضاء",
+                    selectMemberToChat: "اختر عضواً من القائمة لبدء محادثة خاصة",
+                    messagePlaceholder: "اكتب رسالتك الخاصة...",
+                    sendBtn: "إرسال",
+                    online: "أونلاين",
+                    offline: "أوفلاين",
+                    changeCover: "تغيير الخلفية",
+                    saveChanges: "حفظ التغييرات",
+                    preferencesTitle: "التفضيلات العامة",
+                    languageSetting: "اللغة (Language)",
+                    languageDesc: "العربية أو الإنجليزية فقط",
+                    themeSetting: "المظهر (Dark / Light)",
+                    themeDesc: "تبديل بين الوضع الداكن والفاتح",
+                    darkMode: "داكن",
+                    lightMode: "فاتح",
+                    changePasswordTitle: "تغيير كلمة المرور",
+                    oldPasswordPlaceholder: "كلمة المرور الحالية",
+                    newPasswordPlaceholder: "كلمة المرور الجديدة (6 أحرف على الأقل)",
+                    updatePasswordBtn: "تحديث كلمة المرور",
+                    logoutTitle: "تسجيل الخروج",
+                    logoutDesc: "سيتم تعيين حالتك إلى أوفلاين",
+                    logoutBtn: "خروج",
+                    notificationsTitle: "الإشعارات",
+                    markAllRead: "تحديد الكل كمقروء",
+                    noNotifications: "لا توجد إشعارات حالياً",
+                    pwaTitle: "عاوز تضيف الموقع ده على الشاشة الرئيسية؟",
+                    pwaDesc: "ثبّت منصة Elmansa عشان توصلها بضغطة واحدة زي التطبيقات.",
+                    pwaIosGuide: "اضغط على زر المشاركة (Share) في المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية».",
+                    pwaInstallBtn: "إضافة",
+                    pwaLaterBtn: "لاحقاً",
+                    adminRole: "أدمن",
+                    memberRole: "عضو",
+                    noPosts: "لا توجد منشورات بعد"
+                },
+                en: {
+                    authSubtitle: "Sign in or create a new account to continue",
+                    loginTab: "Login",
+                    signupTab: "Sign Up",
+                    forgotTab: "Reset",
+                    emailLabel: "Email Address",
+                    passwordLabel: "Password",
+                    nameLabel: "Full Name",
+                    bioLabel: "Bio",
+                    loginBtn: "Sign In",
+                    signupBtn: "Create Account",
+                    forgotDesc: "Enter your email to receive a password reset link.",
+                    sendResetBtn: "Send Reset Link",
+                    toggleTheme: "Toggle Theme",
+                    navFeed: "Feed",
+                    navMessenger: "Messenger",
+                    navProfile: "Profile",
+                    navSettings: "Settings",
+                    postPlaceholder: "Write something to share...",
+                    addImage: "Image",
+                    addVideo: "Video",
+                    memberTextOnly: "Text posts only for members",
+                    publishBtn: "Publish",
+                    downloadBtn: "Download",
+                    membersTitle: "Members",
+                    selectMemberToChat: "Select a member to start a private chat",
+                    messagePlaceholder: "Write a private message...",
+                    sendBtn: "Send",
+                    online: "Online",
+                    offline: "Offline",
+                    changeCover: "Change Cover",
+                    saveChanges: "Save Changes",
+                    preferencesTitle: "General Preferences",
+                    languageSetting: "Language",
+                    languageDesc: "Arabic or English only",
+                    themeSetting: "Theme (Dark / Light)",
+                    themeDesc: "Switch between dark and light mode",
+                    darkMode: "Dark",
+                    lightMode: "Light",
+                    changePasswordTitle: "Change Password",
+                    oldPasswordPlaceholder: "Current password",
+                    newPasswordPlaceholder: "New password (min 6 chars)",
+                    updatePasswordBtn: "Update Password",
+                    logoutTitle: "Log Out",
+                    logoutDesc: "Your status will be set to offline",
+                    logoutBtn: "Log Out",
+                    notificationsTitle: "Notifications",
+                    markAllRead: "Mark all as read",
+                    noNotifications: "No notifications yet",
+                    pwaTitle: "Would you like to add this site to your home screen?",
+                    pwaDesc: "Install Elmansa for quick, app-like access anytime.",
+                    pwaIosGuide: "Tap the Share button in your browser, then select 'Add to Home Screen'.",
+                    pwaInstallBtn: "Install",
+                    pwaLaterBtn: "Later",
+                    adminRole: "Admin",
+                    memberRole: "Member",
+                    noPosts: "No posts yet"
+                }
+            };
+
+            // 2. Hidden Admin Seed (Never shown in UI)
+            const ADMIN_EMAIL = "admin@elmansa.com";
+            const ADMIN_PASS = "admin123";
+            const ADMIN_ID = "admin_elmansa_root";
+
+            const LS_KEYS = {
+                users: "elmansa_users_v4",
+                posts: "elmansa_posts_v4",
+                messages: "elmansa_messages_v4",
+                notifs: "elmansa_notifs_v4",
+                session: "elmansa_session_v4",
+                lang: "elmansa_lang",
+                theme: "elmansa_theme",
+                pwaDismissed: "elmansa_pwa_dismissed"
+            };
+
+            let currentLang = localStorage.getItem(LS_KEYS.lang) || "ar";
+            let currentUser = null;
+            let activePeerId = null;
+            let pendingAttachment = null;
+            let deferredInstallPrompt = null;
+
+            const loadLS = (key, fallback) => {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch {
+                    return fallback;
+                }
+            };
+
+            const saveLS = (key, value) => {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    console.warn("Storage warning:", e);
+                }
+            };
+
+            let allUsers = loadLS(LS_KEYS.users, []);
+            let allPosts = loadLS(LS_KEYS.posts, []);
+            let allMessages = loadLS(LS_KEYS.messages, []);
+            let notifications = loadLS(LS_KEYS.notifs, []);
+
+            // Ensure Admin Exists Internally
+            if (!allUsers.some((u) => u.email.toLowerCase() === ADMIN_EMAIL)) {
+                allUsers.push({
+                    id: ADMIN_ID,
+                    name: "Admin",
+                    email: ADMIN_EMAIL,
+                    password: ADMIN_PASS,
+                    role: "admin",
+                    avatar: "https://placehold.co/150x150/1d4ed8/ffffff?text=A",
+                    cover: "https://placehold.co/900x300/1e293b/60a5fa?text=Elmansa",
+                    bio: "إدارة منصة Elmansa",
+                    online: false,
+                    lastSeen: Date.now()
+                });
+                saveLS(LS_KEYS.users, allUsers);
+            }
+
+            // 3. Feedback Helpers
+            const showAuthAlert = (msg, type = "error") => {
+                const el = document.getElementById("auth-alert");
+                if (!el) return;
+                el.classList.remove("hidden", "bg-rose-50", "text-rose-700", "border-rose-200", "bg-emerald-50", "text-emerald-700", "border-emerald-200", "dark:bg-rose-950/40", "dark:text-rose-300", "dark:border-rose-800", "dark:bg-emerald-950/40", "dark:text-emerald-300", "dark:border-emerald-800");
+                if (type === "success") {
+                    el.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-200", "dark:bg-emerald-950/40", "dark:text-emerald-300", "dark:border-emerald-800");
+                    el.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${msg}</span>`;
+                } else {
+                    el.classList.add("bg-rose-50", "text-rose-700", "border-rose-200", "dark:bg-rose-950/40", "dark:text-rose-300", "dark:border-rose-800");
+                    el.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i><span>${msg}</span>`;
+                }
+            };
+
+            const hideAuthAlert = () => {
+                document.getElementById("auth-alert")?.classList.add("hidden");
+            };
+
+            const showToast = (msg, type = "info") => {
+                const container = document.getElementById("toast-container");
+                if (!container) return;
+                const el = document.createElement("div");
+                const bg = type === "success" ? "bg-emerald-600" : (type === "error" ? "bg-rose-600" : "bg-slate-800");
+                el.className = `${bg} text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold pointer-events-auto transition-opacity`;
+                el.textContent = msg;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = "0";
+                    setTimeout(() => el.remove(), 250);
+                }, 3000);
+            };
+
+            // 4. Language & Theme
+            const applyLanguage = () => {
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+                const dict = i18n[currentLang];
+
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    const key = el.getAttribute("data-i18n");
+                    if (dict[key]) el.textContent = dict[key];
+                });
+                document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+                    const key = el.getAttribute("data-i18n-placeholder");
+                    if (dict[key]) el.setAttribute("placeholder", dict[key]);
+                });
+
+                const nextLabel = currentLang === "ar" ? "English" : "العربية";
+                document.getElementById("auth-lang-label").textContent = nextLabel;
+                document.getElementById("settings-lang-btn").textContent = nextLabel;
+                updateThemeIcons();
+                renderPosts();
+                renderMembers();
+                renderChat();
+                updateNotificationsUI();
+            };
+
+            const toggleLanguage = () => {
+                currentLang = currentLang === "ar" ? "en" : "ar";
+                localStorage.setItem(LS_KEYS.lang, currentLang);
+                applyLanguage();
+            };
+
+            const updateThemeIcons = () => {
+                const isDark = document.documentElement.classList.contains("dark");
+                const iconClass = isDark ? "fa-solid fa-sun text-amber-400" : "fa-solid fa-moon text-indigo-500";
+                document.getElementById("auth-theme-icon").className = iconClass;
+                document.getElementById("settings-theme-icon").className = iconClass;
+                document.getElementById("settings-theme-label").textContent = isDark ? i18n[currentLang].lightMode : i18n[currentLang].darkMode;
+            };
+
+            const toggleTheme = () => {
+                document.documentElement.classList.toggle("dark");
+                localStorage.setItem(LS_KEYS.theme, document.documentElement.classList.contains("dark") ? "dark" : "light");
+                updateThemeIcons();
+            };
+
+            // 5. Auth Tab Switching
+            const switchAuthTab = (tab) => {
+                hideAuthAlert();
+                const forms = {
+                    login: document.getElementById("login-form"),
+                    signup: document.getElementById("signup-form"),
+                    forgot: document.getElementById("forgot-form")
+                };
+                const tabs = {
+                    login: document.getElementById("tab-login"),
+                    signup: document.getElementById("tab-signup"),
+                    forgot: document.getElementById("tab-forgot")
+                };
+                Object.keys(forms).forEach((k) => {
+                    forms[k].classList.toggle("hidden", k !== tab);
+                    if (k === tab) {
+                        tabs[k].className = "py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition";
+                    } else {
+                        tabs[k].className = "py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+                    }
+                });
+            };
+
+            // 6. Navigation
+            const navigate = (view) => {
+                document.querySelectorAll(".view-section").forEach((s) => s.classList.add("hidden"));
+                document.getElementById(`view-${view}`)?.classList.remove("hidden");
+                document.querySelectorAll(".nav-btn").forEach((btn) => {
+                    const active = btn.getAttribute("data-view") === view;
+                    btn.classList.toggle("bg-brand-50", active);
+                    btn.classList.toggle("text-brand-600", active);
+                    btn.classList.toggle("dark:bg-brand-950/60", active);
+                    btn.classList.toggle("dark:text-brand-400", active);
+                });
+                if (view === "messenger") renderMembers();
+                if (view === "profile") populateProfileForm();
+            };
+
+            // 7. Notifications
+            const pushNotification = ({ title, body, type = "system", peerId = null }) => {
+                notifications.unshift({
+                    id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    title,
+                    body,
+                    type,
+                    peerId,
+                    read: false,
+                    createdAt: Date.now()
+                });
+                if (notifications.length > 30) notifications.pop();
+                saveLS(LS_KEYS.notifs, notifications);
+                updateNotificationsUI();
+            };
+
+            const updateNotificationsUI = () => {
+                const unread = notifications.filter((n) => !n.read).length;
+                const badge = document.getElementById("notif-badge");
+                if (badge) {
+                    if (unread > 0) {
+                        badge.textContent = unread > 99 ? "99+" : unread;
+                        badge.classList.remove("hidden");
+                    } else {
+                        badge.classList.add("hidden");
+                    }
+                }
+                const list = document.getElementById("notif-list");
+                if (!list) return;
+                if (!notifications.length) {
+                    list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">${i18n[currentLang].noNotifications}</div>`;
+                    return;
+                }
+                list.innerHTML = notifications.map((n) => {
+                    const icon = n.type === "message" ? "fa-comments text-brand-500" : (n.type === "post" ? "fa-newspaper text-emerald-500" : (n.type === "user" ? "fa-user-plus text-purple-500" : "fa-bell text-amber-500"));
+                    const timeStr = new Date(n.createdAt).toLocaleTimeString(currentLang === "ar" ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" });
+                    return `
+                        <button type="button" data-notif-id="${n.id}" class="notif-item w-full text-start p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition flex items-start gap-3 ${n.read ? "opacity-70" : "bg-brand-50/40 dark:bg-brand-950/20"}">
+                            <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid ${icon} text-xs"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs font-bold truncate">${n.title}</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">${n.body}</p>
+                                <span class="text-[10px] text-slate-400 mt-1 block">${timeStr}</span>
+                            </div>
+                            ${!n.read ? '<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0 mt-2"></span>' : ""}
+                        </button>
+                    `;
+                }).join("");
+
+                list.querySelectorAll(".notif-item").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const id = btn.getAttribute("data-notif-id");
+                        const n = notifications.find((item) => item.id === id);
+                        if (!n) return;
+                        n.read = true;
+                        saveLS(LS_KEYS.notifs, notifications);
+                        updateNotificationsUI();
+                        document.getElementById("notif-dropdown").classList.add("hidden");
+                        if (n.type === "message" && n.peerId) {
+                            navigate("messenger");
+                            openChat(n.peerId);
+                        } else if (n.type === "post") {
+                            navigate("feed");
+                        }
+                    });
+                });
+            };
+
+            // 8. Enter App / Auth Handlers
+            const saveUser = (user) => {
+                const idx = allUsers.findIndex((u) => u.id === user.id);
+                if (idx >= 0) allUsers[idx] = user;
+                else allUsers.push(user);
+                saveLS(LS_KEYS.users, allUsers);
+                if (window.elmansaCloudSync) window.elmansaCloudSync("users", user.id, user);
+            };
+
+            const enterApp = (user) => {
+                currentUser = Object.assign({}, user, { online: true, lastSeen: Date.now() });
+                saveUser(currentUser);
+                saveLS(LS_KEYS.session, currentUser.id);
+
+                document.getElementById("auth-screen").classList.add("hidden");
+                document.getElementById("app-shell").classList.remove("hidden");
+                document.getElementById("composer-avatar").src = currentUser.avatar;
+
+                const isAdmin = currentUser.role === "admin";
+                document.getElementById("admin-media-controls").classList.toggle("hidden", !isAdmin);
+                document.getElementById("member-text-note").classList.toggle("hidden", isAdmin);
+
+                navigate("feed");
+                renderPosts();
+                renderMembers();
+                updateNotificationsUI();
+            };
+
+            // 9. Posts
+            const renderPosts = () => {
+                const container = document.getElementById("posts-container");
+                if (!container) return;
+                if (!allPosts.length) {
+                    container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center text-sm text-slate-400">${i18n[currentLang].noPosts}</div>`;
+                    return;
+                }
+                container.innerHTML = allPosts.map((p) => {
+                    const canDelete = currentUser && (currentUser.role === "admin" || currentUser.id === p.authorId);
+                    const roleLabel = p.authorRole === "admin" ? i18n[currentLang].adminRole : i18n[currentLang].memberRole;
+                    const timeStr = new Date(p.createdAt).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+
+                    let mediaHtml = "";
+                    if (p.attachment && p.attachment.dataUrl) {
+                        const dlBtn = `<a href="${p.attachment.dataUrl}" download="${p.attachment.name || "file"}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition"><i class="fa-solid fa-download"></i><span>${i18n[currentLang].downloadBtn}</span></a>`;
+                        if (p.attachment.type === "image") {
+                            mediaHtml = `
+                                <div class="mt-3 space-y-2">
+                                    <img src="${p.attachment.dataUrl}" alt="${p.attachment.name || "Image"}" class="w-full max-h-96 object-cover rounded-2xl border border-slate-200 dark:border-slate-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs text-slate-500 truncate">${p.attachment.name || "image"}</span>
+                                        ${dlBtn}
+                                    </div>
+                                </div>`;
+                        } else if (p.attachment.type === "pdf") {
+                            mediaHtml = `
+                                <div class="mt-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-file-pdf text-rose-500 text-2xl shrink-0"></i>
+                                        <span class="text-xs font-bold truncate">${p.attachment.name || "document.pdf"}</span>
+                                    </div>
+                                    ${dlBtn}
+                                </div>`;
+                        } else if (p.attachment.type === "video") {
+                            mediaHtml = `
+                                <div class="mt-3 space-y-2">
+                                    <a href="${p.attachment.dataUrl}" target="_blank" rel="noopener" class="block p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center justify-between gap-2">
+                                        <span class="truncate"><i class="fa-solid fa-video me-2"></i>${p.attachment.dataUrl}</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>`;
+                        }
+                    }
+
+                    return `
+                        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img src="${p.authorAvatar || "https://placehold.co/80x80/2563eb/ffffff?text=U"}" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="${p.authorName}" class="w-10 h-10 rounded-full object-cover shrink-0">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2">
+                                            <h4 class="font-bold text-sm truncate">${p.authorName}</h4>
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.authorRole === "admin" ? "bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}">${roleLabel}</span>
+                                        </div>
+                                        <span class="text-[11px] text-slate-400">${timeStr}</span>
+                                    </div>
+                                </div>
+                                ${canDelete ? `<button type="button" data-delete-post="${p.id}" class="btn-delete-post text-slate-400 hover:text-rose-500 p-2 transition"><i class="fa-solid fa-trash text-sm"></i></button>` : ""}
+                            </div>
+                            ${p.text ? `<p class="mt-3 text-sm leading-relaxed whitespace-pre-line">${p.text}</p>` : ""}
+                            ${mediaHtml}
+                        </article>
+                    `;
+                }).join("");
+
+                container.querySelectorAll(".btn-delete-post").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const postId = btn.getAttribute("data-delete-post");
+                        allPosts = allPosts.filter((p) => p.id !== postId);
+                        saveLS(LS_KEYS.posts, allPosts);
+                        renderPosts();
+                        showToast(currentLang === "ar" ? "تم حذف المنشور" : "Post deleted", "info");
+                    });
+                });
+            };
+
+            // 10. Messenger
+            const renderMembers = () => {
+                const list = document.getElementById("members-list");
+                if (!list || !currentUser) return;
+                const others = allUsers.filter((u) => u.id !== currentUser.id);
+                if (!others.length) {
+                    list.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">${currentLang === "ar" ? "لا يوجد أعضاء آخرون بعد" : "No other members yet"}</div>`;
+                    return;
+                }
+                list.innerHTML = others.map((u) => {
+                    const isOnline = Boolean(u.online);
+                    const dotColor = isOnline ? "bg-emerald-500" : "bg-slate-400";
+                    const statusText = isOnline ? i18n[currentLang].online : i18n[currentLang].offline;
+                    const active = activePeerId === u.id ? "bg-brand-50 dark:bg-brand-950/50" : "";
+                    return `
+                        <button type="button" data-peer-id="${u.id}" class="member-btn w-full p-2.5 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/70 transition flex items-center gap-3 text-start ${active}">
+                            <div class="relative shrink-0">
+                                <img src="${u.avatar}" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="${u.name}" class="w-10 h-10 rounded-full object-cover">
+                                <span class="absolute bottom-0 end-0 w-3 h-3 rounded-full ${dotColor} border-2 border-white dark:border-slate-900"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-bold text-sm truncate">${u.name}</p>
+                                <p class="text-[11px] font-semibold ${isOnline ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"}">${statusText}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join("");
+
+                list.querySelectorAll(".member-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        openChat(btn.getAttribute("data-peer-id"));
+                    });
+                });
+            };
+
+            const openChat = (peerId) => {
+                activePeerId = peerId;
+                renderMembers();
+                renderChat();
+            };
+
+            const renderChat = () => {
+                const header = document.getElementById("chat-header");
+                const box = document.getElementById("chat-messages");
+                const form = document.getElementById("chat-form");
+                if (!header || !box || !form || !currentUser || !activePeerId) return;
+
+                const peer = allUsers.find((u) => u.id === activePeerId);
+                if (!peer) return;
+
+                const isOnline = Boolean(peer.online);
+                header.innerHTML = `
+                    <div class="relative shrink-0">
+                        <img src="${peer.avatar}" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="${peer.name}" class="w-10 h-10 rounded-full object-cover">
+                        <span class="absolute bottom-0 end-0 w-3 h-3 rounded-full ${isOnline ? "bg-emerald-500" : "bg-slate-400"} border-2 border-white dark:border-slate-900"></span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">${peer.name}</h4>
+                        <p class="text-[11px] font-semibold ${isOnline ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"}">${isOnline ? i18n[currentLang].online : i18n[currentLang].offline}</p>
+                    </div>
+                `;
+                form.classList.remove("hidden");
+
+                const roomMsgs = allMessages
+                    .filter((m) => (m.fromId === currentUser.id && m.toId === peer.id) || (m.fromId === peer.id && m.toId === currentUser.id))
+                    .sort((a, b) => a.createdAt - b.createdAt);
+
+                box.innerHTML = roomMsgs.map((m) => {
+                    const mine = m.fromId === currentUser.id;
+                    return `
+                        <div class="flex ${mine ? "justify-end" : "justify-start"}">
+                            <div class="max-w-[75%] px-4 py-2.5 rounded-2xl text-sm ${mine ? "bg-brand-600 text-white" : "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700"}">
+                                <p>${m.text}</p>
+                                <span class="block text-[10px] mt-1 ${mine ? "text-blue-100" : "text-slate-400"}">${new Date(m.createdAt).toLocaleTimeString(currentLang === "ar" ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" })}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+                box.scrollTop = box.scrollHeight;
+            };
+
+            const populateProfileForm = () => {
+                if (!currentUser) return;
+                document.getElementById("profile-cover").src = currentUser.cover;
+                document.getElementById("profile-avatar").src = currentUser.avatar;
+                document.getElementById("profile-name-input").value = currentUser.name;
+                document.getElementById("profile-bio-input").value = currentUser.bio || "";
+                document.getElementById("profile-role-badge").textContent = currentUser.role === "admin" ? i18n[currentLang].adminRole : i18n[currentLang].memberRole;
+            };
+
+            // 11. PWA Prompt
+            const showPwaBannerIfNeeded = () => {
+                if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) return;
+                if (localStorage.getItem(LS_KEYS.pwaDismissed) === "true") return;
+                document.getElementById("pwa-banner")?.classList.remove("hidden");
+            };
+
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                showPwaBannerIfNeeded();
+            });
+
+            // 12. Bind All Event Listeners Immediately
+            document.getElementById("tab-login").addEventListener("click", () => switchAuthTab("login"));
+            document.getElementById("tab-signup").addEventListener("click", () => switchAuthTab("signup"));
+            document.getElementById("tab-forgot").addEventListener("click", () => switchAuthTab("forgot"));
+
+            document.getElementById("auth-lang-btn").addEventListener("click", toggleLanguage);
+            document.getElementById("settings-lang-btn").addEventListener("click", toggleLanguage);
+            document.getElementById("auth-theme-btn").addEventListener("click", toggleTheme);
+            document.getElementById("settings-theme-btn").addEventListener("click", toggleTheme);
+
+            document.getElementById("brand-home-btn").addEventListener("click", () => navigate("feed"));
+            document.querySelectorAll(".nav-btn").forEach((btn) => {
+                btn.addEventListener("click", () => navigate(btn.getAttribute("data-view")));
+            });
+
+            // Login Submit
+            document.getElementById("login-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                hideAuthAlert();
+                const email = document.getElementById("login-email").value.trim().toLowerCase();
+                const password = document.getElementById("login-password").value;
+
+                const found = allUsers.find((u) => u.email.toLowerCase() === email && u.password === password);
+                if (!found) {
+                    showAuthAlert(currentLang === "ar" ? "البريد الإلكتروني أو كلمة المرور غير صحيحة" : "Invalid email or password", "error");
+                    return;
+                }
+                showToast(currentLang === "ar" ? "أهلاً بك مجدداً!" : "Welcome back!", "success");
+                enterApp(found);
+            });
+
+            // Sign Up Submit
+            document.getElementById("signup-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                hideAuthAlert();
+                const name = document.getElementById("signup-name").value.trim();
+                const email = document.getElementById("signup-email").value.trim().toLowerCase();
+                const password = document.getElementById("signup-password").value;
+
+                if (allUsers.some((u) => u.email.toLowerCase() === email)) {
+                    showAuthAlert(currentLang === "ar" ? "هذا البريد الإلكتروني مسجل بالفعل" : "Email is already registered", "error");
+                    return;
+                }
+
+                const newUser = {
+                    id: "u_" + Date.now(),
+                    name,
+                    email,
+                    password,
+                    role: "member",
+                    avatar: `https://placehold.co/150x150/2563eb/ffffff?text=${encodeURIComponent(name.charAt(0).toUpperCase() || "U")}`,
+                    cover: "https://placehold.co/900x300/1e293b/60a5fa?text=Elmansa",
+                    bio: "",
+                    online: true,
+                    lastSeen: Date.now()
+                };
+
+                pushNotification({
+                    title: currentLang === "ar" ? "عضو جديد انضم للمنصة" : "New member joined",
+                    body: name,
+                    type: "user"
+                });
+                showToast(currentLang === "ar" ? "تم إنشاء الحساب بنجاح!" : "Account created!", "success");
+                enterApp(newUser);
+            });
+
+            // Forgot Password Submit
+            document.getElementById("forgot-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const email = document.getElementById("forgot-email").value.trim().toLowerCase();
+                const exists = allUsers.some((u) => u.email.toLowerCase() === email);
+                if (!exists) {
+                    showAuthAlert(currentLang === "ar" ? "هذا البريد غير مسجل في المنصة" : "Email not found", "error");
+                    return;
+                }
+                showAuthAlert(currentLang === "ar" ? "تم إرسال تعليمات إعادة التعيين إلى بريدك الإلكتروني" : "Password reset instructions sent to your email", "success");
+            });
+
+            // Notifications
+            document.getElementById("btn-notifications").addEventListener("click", (e) => {
+                e.stopPropagation();
+                document.getElementById("notif-dropdown").classList.toggle("hidden");
+            });
+            document.getElementById("btn-mark-all-read").addEventListener("click", () => {
+                notifications.forEach((n) => { n.read = true; });
+                saveLS(LS_KEYS.notifs, notifications);
+                updateNotificationsUI();
+            });
+            document.addEventListener("click", (e) => {
+                const wrapper = document.getElementById("notif-wrapper");
+                const dd = document.getElementById("notif-dropdown");
+                if (wrapper && dd && !wrapper.contains(e.target)) dd.classList.add("hidden");
+            });
+
+            // Media Uploads (Admin only)
+            const handleFile = (e, type) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    pendingAttachment = { type, name: file.name, dataUrl: reader.result };
+                    document.getElementById("attachment-preview").classList.remove("hidden");
+                    document.getElementById("attachment-name").textContent = file.name;
+                    document.getElementById("attachment-icon").className = type === "pdf" ? "fa-solid fa-file-pdf text-rose-500 text-lg" : "fa-solid fa-image text-emerald-500 text-lg";
+                };
+                reader.readAsDataURL(file);
+            };
+            document.getElementById("input-image").addEventListener("change", (e) => handleFile(e, "image"));
+            document.getElementById("input-pdf").addEventListener("change", (e) => handleFile(e, "pdf"));
+            document.getElementById("btn-toggle-video-url").addEventListener("click", () => {
+                document.getElementById("video-url-box").classList.toggle("hidden");
+            });
+            document.getElementById("btn-clear-attachment").addEventListener("click", () => {
+                pendingAttachment = null;
+                document.getElementById("attachment-preview").classList.add("hidden");
+                document.getElementById("input-image").value = "";
+                document.getElementById("input-pdf").value = "";
+            });
+
+            // Publish Post
+            document.getElementById("btn-publish-post").addEventListener("click", () => {
+                if (!currentUser) return;
+                const text = document.getElementById("post-text").value.trim();
+                const isAdmin = currentUser.role === "admin";
+                const videoUrl = isAdmin ? document.getElementById("video-url-input").value.trim() : "";
+                let attachment = isAdmin ? pendingAttachment : null;
+                if (!attachment && videoUrl) {
+                    attachment = { type: "video", name: "video", dataUrl: videoUrl };
+                }
+
+                if (!text && !attachment) {
+                    showToast(currentLang === "ar" ? "اكتب نصاً أو أرفق ملفاً أولاً" : "Write text or attach a file first", "error");
+                    return;
+                }
+
+                const newPost = {
+                    id: "p_" + Date.now(),
+                    authorId: currentUser.id,
+                    authorName: currentUser.name,
+                    authorAvatar: currentUser.avatar,
+                    authorRole: currentUser.role,
+                    text,
+                    attachment,
+                    createdAt: Date.now()
+                };
+                allPosts.unshift(newPost);
+                saveLS(LS_KEYS.posts, allPosts);
+                if (window.elmansaCloudSync) window.elmansaCloudSync("posts", newPost.id, newPost);
+
+                pushNotification({
+                    title: currentLang === "ar" ? "منشور جديد" : "New post",
+                    body: text ? text.slice(0, 60) : (attachment?.name || ""),
+                    type: "post"
+                });
+
+                document.getElementById("post-text").value = "";
+                document.getElementById("video-url-input").value = "";
+                document.getElementById("video-url-box").classList.add("hidden");
+                pendingAttachment = null;
+                document.getElementById("attachment-preview").classList.add("hidden");
+                renderPosts();
+                showToast(currentLang === "ar" ? "تم نشر المنشور بنجاح" : "Post published!", "success");
+            });
+
+            // Private Chat Submit
+            document.getElementById("chat-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (!currentUser || !activePeerId) return;
+                const input = document.getElementById("chat-input");
+                const text = input.value.trim();
+                if (!text) return;
+
+                const msg = {
+                    id: "m_" + Date.now(),
+                    fromId: currentUser.id,
+                    fromName: currentUser.name,
+                    toId: activePeerId,
+                    text,
+                    createdAt: Date.now()
+                };
+                allMessages.push(msg);
+                saveLS(LS_KEYS.messages, allMessages);
+                if (window.elmansaCloudSync) window.elmansaCloudSync("messages", msg.id, msg);
+                input.value = "";
+                renderChat();
+            });
+
+            // Profile Editing
+            const handleProfileImg = (e, kind) => {
+                const file = e.target.files?.[0];
+                if (!file || !currentUser) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    if (kind === "avatar") {
+                        currentUser.avatar = reader.result;
+                        document.getElementById("profile-avatar").src = reader.result;
+                        document.getElementById("composer-avatar").src = reader.result;
+                    } else {
+                        currentUser.cover = reader.result;
+                        document.getElementById("profile-cover").src = reader.result;
+                    }
+                    saveUser(currentUser);
+                    showToast(currentLang === "ar" ? "تم تحديث الصورة بنجاح" : "Image updated!", "success");
+                };
+                reader.readAsDataURL(file);
+            };
+            document.getElementById("input-avatar-photo").addEventListener("change", (e) => handleProfileImg(e, "avatar"));
+            document.getElementById("input-cover-photo").addEventListener("change", (e) => handleProfileImg(e, "cover"));
+
+            document.getElementById("profile-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (!currentUser) return;
+                currentUser.name = document.getElementById("profile-name-input").value.trim();
+                currentUser.bio = document.getElementById("profile-bio-input").value.trim();
+                saveUser(currentUser);
+                showToast(currentLang === "ar" ? "تم حفظ التغييرات" : "Changes saved!", "success");
+            });
+
+            // Change Password
+            document.getElementById("change-password-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (!currentUser) return;
+                const oldPass = document.getElementById("old-password").value;
+                const newPass = document.getElementById("new-password").value;
+                if (oldPass !== currentUser.password) {
+                    showToast(currentLang === "ar" ? "كلمة المرور الحالية غير صحيحة" : "Current password is incorrect", "error");
+                    return;
+                }
+                currentUser.password = newPass;
+                saveUser(currentUser);
+                document.getElementById("old-password").value = "";
+                document.getElementById("new-password").value = "";
+                showToast(currentLang === "ar" ? "تم تحديث كلمة المرور بنجاح" : "Password updated!", "success");
+            });
+
+            // Logout
+            document.getElementById("btn-logout").addEventListener("click", () => {
+                if (currentUser) {
+                    currentUser.online = false;
+                    currentUser.lastSeen = Date.now();
+                    saveUser(currentUser);
+                }
+                localStorage.removeItem(LS_KEYS.session);
+                currentUser = null;
+                activePeerId = null;
+                document.getElementById("app-shell").classList.add("hidden");
+                document.getElementById("auth-screen").classList.remove("hidden");
+                showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Logged out", "info");
+            });
+
+            // PWA Buttons
+            document.getElementById("btn-pwa-install").addEventListener("click", async () => {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    const choice = await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    if (choice.outcome === "accepted") {
+                        localStorage.setItem(LS_KEYS.pwaDismissed, "true");
+                        document.getElementById("pwa-banner").classList.add("hidden");
+                        showToast(currentLang === "ar" ? "تم تثبيت المنصة بنجاح!" : "App installed!", "success");
+                    }
+                } else {
+                    document.getElementById("pwa-ios-guide").classList.remove("hidden");
+                }
+            });
+            document.getElementById("btn-pwa-later").addEventListener("click", () => {
+                localStorage.setItem(LS_KEYS.pwaDismissed, "true");
+                document.getElementById("pwa-banner").classList.add("hidden");
+            });
+
+            // 13. Boot App Immediately
+            if (localStorage.getItem(LS_KEYS.theme) === "light") {
+                document.documentElement.classList.remove("dark");
+            }
+            if (!notifications.length) {
+                pushNotification({
+                    title: currentLang === "ar" ? "أهلاً بك في Elmansa" : "Welcome to Elmansa",
+                    body: currentLang === "ar" ? "تم تفعيل الإشعارات الفورية." : "Real-time notifications are ready.",
+                    type: "system"
+                });
+            }
+            applyLanguage();
+            setTimeout(showPwaBannerIfNeeded, 1500);
+
+            // Auto-resume session if previously logged in
+            const savedSessionId = loadLS(LS_KEYS.session, null);
+            if (savedSessionId) {
+                const sessionUser = allUsers.find((u) => u.id === savedSessionId);
+                if (sessionUser) enterApp(sessionUser);
+            }
+        })();
+    </script>
+
+    <!-- NON-BLOCKING OPTIONAL FIREBASE BACKGROUND SYNC -->
+    <script type="module">
+        try {
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+            import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+            const firebaseConfig = {
+                authDomain: "elmanasa-62775.firebaseapp.com",
+                projectId: "elmanasa-62775",
+                storageBucket: "elmanasa-62775.firebasestorage.app",
+                messagingSenderId: "807675855134",
+                appId: "1:807675855134:web:8672e6d94"
+            };
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            window.elmansaCloudSync = async (colName, docId, data) => {
+                try {
+                    await setDoc(doc(db, colName, docId), data);
+                } catch (err) {
+                    console.warn("Background sync skipped:", err);
+                }
+            };
+        } catch (err) {
+            console.warn("Firebase optional sync disabled:", err);
+        }
+    </script>
+</body>
+</html>
