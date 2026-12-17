@@ -156,6 +156,12 @@
                     <span class="font-extrabold text-lg tracking-tight hidden sm:inline">Elmansa</span>
                 </button>
 
+                <!-- Live Cloud / Internet Connection Indicator -->
+                <div id="cloud-status-pill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 transition-colors" title="متصل بالسحابة">
+                    <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)] animate-pulse"></span>
+                    <span id="cloud-status-label" class="hidden md:inline" data-i18n="cloudOnline">متصل بالسحابة</span>
+                </div>
+
                 <nav class="flex items-center gap-1 sm:gap-1.5">
                     <button type="button" data-view="feed" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fa-solid fa-house"></i>
@@ -164,6 +170,10 @@
                     <button type="button" data-view="messenger" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fa-solid fa-comments"></i>
                         <span class="hidden sm:inline" data-i18n="navMessenger">الماسنجر</span>
+                    </button>
+                    <button type="button" data-view="admin" id="nav-admin-btn" class="nav-btn hidden px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2 text-amber-600 dark:text-amber-400">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span class="hidden sm:inline" data-i18n="navAdmin">لوحة الأدمن</span>
                     </button>
                     <button type="button" data-view="profile" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fa-solid fa-user"></i>
@@ -366,7 +376,91 @@
                     <button type="button" id="btn-logout" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition" data-i18n="logoutBtn">خروج</button>
                 </div>
             </section>
+
+            <!-- ADMIN DASHBOARD VIEW (Admin Only) -->
+            <section id="view-admin" class="view-section hidden max-w-5xl mx-auto space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-amber-500"></i>
+                            <span data-i18n="adminPanelTitle">لوحة الأدمن</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="adminPanelSubtitle">إدارة الحسابات المسجلة ومتابعة نشاط المنصة لحظياً</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-3.5 text-slate-400 text-xs"></i>
+                        <input type="text" id="admin-search-input" data-i18n-placeholder="adminSearchPlaceholder" placeholder="ابحث بالاسم أو البريد الإلكتروني..." class="w-full ps-9 pe-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <!-- KPI Summary Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400" data-i18n="kpiTotalUsers">إجمالي الحسابات</span>
+                            <div class="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fa-solid fa-users text-xs"></i></div>
+                        </div>
+                        <p id="kpi-total-users" class="text-2xl font-extrabold mt-2">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400" data-i18n="kpiOnlineUsers">المتصلون الآن</span>
+                            <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-signal text-xs"></i></div>
+                        </div>
+                        <p id="kpi-online-users" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400" data-i18n="kpiTotalPosts">إجمالي المنشورات</span>
+                            <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-newspaper text-xs"></i></div>
+                        </div>
+                        <p id="kpi-total-posts" class="text-2xl font-extrabold mt-2">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400" data-i18n="kpiTotalMessages">الرسائل الخاصة</span>
+                            <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center"><i class="fa-solid fa-comments text-xs"></i></div>
+                        </div>
+                        <p id="kpi-total-messages" class="text-2xl font-extrabold mt-2">0</p>
+                    </div>
+                </div>
+
+                <!-- Accounts Activity Table -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <h3 class="font-bold text-sm" data-i18n="accountsListTitle">سجل الحسابات والنشاط</h3>
+                        <span id="admin-users-count-badge" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-bold">0</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-start text-xs">
+                            <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400">
+                                <tr>
+                                    <th class="p-3.5 text-start font-bold" data-i18n="colUser">المستخدم</th>
+                                    <th class="p-3.5 text-start font-bold" data-i18n="colEmail">البريد الإلكتروني</th>
+                                    <th class="p-3.5 text-start font-bold" data-i18n="colRole">الصلاحية</th>
+                                    <th class="p-3.5 text-start font-bold" data-i18n="colStatus">الحالة</th>
+                                    <th class="p-3.5 text-start font-bold" data-i18n="colLastSeen">آخر دخول</th>
+                                    <th class="p-3.5 text-center font-bold" data-i18n="colActions">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </main>
+    </div>
+
+    <!-- Custom Confirm Modal (No native alert/confirm) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 space-y-4">
+            <h4 id="confirm-modal-title" class="font-extrabold text-base">تأكيد الحذف</h4>
+            <p id="confirm-modal-message" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">هل أنت متأكد من حذف هذا الحساب؟</p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" id="confirm-modal-cancel" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition" data-i18n="cancelBtn">إلغاء</button>
+                <button type="button" id="confirm-modal-ok" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition" data-i18n="deleteBtn">حذف</button>
+            </div>
+        </div>
     </div>
 
     <!-- PWA Add to Home Screen Banner -->
@@ -455,7 +549,26 @@
                     pwaLaterBtn: "لاحقاً",
                     adminRole: "أدمن",
                     memberRole: "عضو",
-                    noPosts: "لا توجد منشورات بعد"
+                    noPosts: "لا توجد منشورات بعد",
+                    cloudOnline: "متصل بالسحابة",
+                    cloudOffline: "غير متصل / محلي",
+                    navAdmin: "لوحة الأدمن",
+                    adminPanelTitle: "لوحة الأدمن",
+                    adminPanelSubtitle: "إدارة الحسابات المسجلة ومتابعة نشاط المنصة لحظياً",
+                    adminSearchPlaceholder: "ابحث بالاسم أو البريد الإلكتروني...",
+                    kpiTotalUsers: "إجمالي الحسابات",
+                    kpiOnlineUsers: "المتصلون الآن",
+                    kpiTotalPosts: "إجمالي المنشورات",
+                    kpiTotalMessages: "الرسائل الخاصة",
+                    accountsListTitle: "سجل الحسابات والنشاط",
+                    colUser: "المستخدم",
+                    colEmail: "البريد الإلكتروني",
+                    colRole: "الصلاحية",
+                    colStatus: "الحالة",
+                    colLastSeen: "آخر دخول",
+                    colActions: "إجراء",
+                    cancelBtn: "إلغاء",
+                    deleteBtn: "حذف"
                 },
                 en: {
                     authSubtitle: "Sign in or create a new account to continue",
@@ -513,7 +626,26 @@
                     pwaLaterBtn: "Later",
                     adminRole: "Admin",
                     memberRole: "Member",
-                    noPosts: "No posts yet"
+                    noPosts: "No posts yet",
+                    cloudOnline: "Cloud Online",
+                    cloudOffline: "Offline / Local",
+                    navAdmin: "Admin Panel",
+                    adminPanelTitle: "Admin Dashboard",
+                    adminPanelSubtitle: "Manage registered accounts and monitor platform activity",
+                    adminSearchPlaceholder: "Search by name or email...",
+                    kpiTotalUsers: "Total Accounts",
+                    kpiOnlineUsers: "Online Now",
+                    kpiTotalPosts: "Total Posts",
+                    kpiTotalMessages: "Private Messages",
+                    accountsListTitle: "Accounts & Activity Log",
+                    colUser: "User",
+                    colEmail: "Email",
+                    colRole: "Role",
+                    colStatus: "Status",
+                    colLastSeen: "Last Seen",
+                    colActions: "Action",
+                    cancelBtn: "Cancel",
+                    deleteBtn: "Delete"
                 }
             };
 
@@ -538,6 +670,8 @@
             let activePeerId = null;
             let pendingAttachment = null;
             let deferredInstallPrompt = null;
+            let cloudSyncReady = false;
+            let confirmCallback = null;
 
             const loadLS = (key, fallback) => {
                 try {
@@ -629,10 +763,54 @@
                 document.getElementById("auth-lang-label").textContent = nextLabel;
                 document.getElementById("settings-lang-btn").textContent = nextLabel;
                 updateThemeIcons();
+                updateCloudStatusUI();
                 renderPosts();
                 renderMembers();
                 renderChat();
+                renderAdminDashboard();
                 updateNotificationsUI();
+            };
+
+            const updateCloudStatusUI = () => {
+                const pill = document.getElementById("cloud-status-pill");
+                const dot = document.getElementById("cloud-status-dot");
+                const label = document.getElementById("cloud-status-label");
+                if (!pill || !dot || !label) return;
+
+                const isOnline = navigator.onLine && cloudSyncReady;
+                const text = isOnline ? i18n[currentLang].cloudOnline : i18n[currentLang].cloudOffline;
+                label.textContent = text;
+                pill.setAttribute("title", text);
+
+                if (isOnline) {
+                    pill.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 transition-colors";
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)] animate-pulse";
+                } else {
+                    pill.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-[11px] font-bold text-amber-700 dark:text-amber-300 transition-colors";
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+                }
+            };
+
+            window.elmansaSetCloudStatus = (ready) => {
+                cloudSyncReady = Boolean(ready);
+                updateCloudStatusUI();
+            };
+
+            window.addEventListener("online", updateCloudStatusUI);
+            window.addEventListener("offline", updateCloudStatusUI);
+
+            const openConfirmModal = (title, message, onConfirm) => {
+                const modal = document.getElementById("confirm-modal");
+                if (!modal) return;
+                document.getElementById("confirm-modal-title").textContent = title;
+                document.getElementById("confirm-modal-message").textContent = message;
+                confirmCallback = onConfirm;
+                modal.classList.remove("hidden");
+            };
+
+            const closeConfirmModal = () => {
+                document.getElementById("confirm-modal")?.classList.add("hidden");
+                confirmCallback = null;
             };
 
             const toggleLanguage = () => {
@@ -691,6 +869,7 @@
                 });
                 if (view === "messenger") renderMembers();
                 if (view === "profile") populateProfileForm();
+                if (view === "admin") renderAdminDashboard();
             };
 
             // 7. Notifications
@@ -784,86 +963,91 @@
                 const isAdmin = currentUser.role === "admin";
                 document.getElementById("admin-media-controls").classList.toggle("hidden", !isAdmin);
                 document.getElementById("member-text-note").classList.toggle("hidden", isAdmin);
+                document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
 
                 navigate("feed");
                 renderPosts();
                 renderMembers();
+                renderAdminDashboard();
                 updateNotificationsUI();
             };
 
-            // 9. Posts
-            const renderPosts = () => {
-                const container = document.getElementById("posts-container");
-                if (!container) return;
-                if (!allPosts.length) {
-                    container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center text-sm text-slate-400">${i18n[currentLang].noPosts}</div>`;
-                    return;
-                }
-                container.innerHTML = allPosts.map((p) => {
-                    const canDelete = currentUser && (currentUser.role === "admin" || currentUser.id === p.authorId);
-                    const roleLabel = p.authorRole === "admin" ? i18n[currentLang].adminRole : i18n[currentLang].memberRole;
-                    const timeStr = new Date(p.createdAt).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+            // 9. Admin Dashboard Renderer
+            const renderAdminDashboard = () => {
+                if (!currentUser || currentUser.role !== "admin") return;
+                const tbody = document.getElementById("admin-users-tbody");
+                if (!tbody) return;
 
-                    let mediaHtml = "";
-                    if (p.attachment && p.attachment.dataUrl) {
-                        const dlBtn = `<a href="${p.attachment.dataUrl}" download="${p.attachment.name || "file"}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition"><i class="fa-solid fa-download"></i><span>${i18n[currentLang].downloadBtn}</span></a>`;
-                        if (p.attachment.type === "image") {
-                            mediaHtml = `
-                                <div class="mt-3 space-y-2">
-                                    <img src="${p.attachment.dataUrl}" alt="${p.attachment.name || "Image"}" class="w-full max-h-96 object-cover rounded-2xl border border-slate-200 dark:border-slate-800">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="text-xs text-slate-500 truncate">${p.attachment.name || "image"}</span>
-                                        ${dlBtn}
-                                    </div>
-                                </div>`;
-                        } else if (p.attachment.type === "pdf") {
-                            mediaHtml = `
-                                <div class="mt-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-between gap-3">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <i class="fa-solid fa-file-pdf text-rose-500 text-2xl shrink-0"></i>
-                                        <span class="text-xs font-bold truncate">${p.attachment.name || "document.pdf"}</span>
-                                    </div>
-                                    ${dlBtn}
-                                </div>`;
-                        } else if (p.attachment.type === "video") {
-                            mediaHtml = `
-                                <div class="mt-3 space-y-2">
-                                    <a href="${p.attachment.dataUrl}" target="_blank" rel="noopener" class="block p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center justify-between gap-2">
-                                        <span class="truncate"><i class="fa-solid fa-video me-2"></i>${p.attachment.dataUrl}</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    </a>
-                                </div>`;
-                        }
-                    }
+                const totalUsers = allUsers.length;
+                const onlineUsers = allUsers.filter((u) => Boolean(u.online)).length;
+                document.getElementById("kpi-total-users").textContent = totalUsers;
+                document.getElementById("kpi-online-users").textContent = onlineUsers;
+                document.getElementById("kpi-total-posts").textContent = allPosts.length;
+                document.getElementById("kpi-total-messages").textContent = allMessages.length;
+
+                const query = (document.getElementById("admin-search-input")?.value || "").trim().toLowerCase();
+                const filtered = allUsers.filter((u) =>
+                    !query ||
+                    (u.name || "").toLowerCase().includes(query) ||
+                    (u.email || "").toLowerCase().includes(query)
+                );
+
+                document.getElementById("admin-users-count-badge").textContent = filtered.length;
+
+                tbody.innerHTML = filtered.map((u) => {
+                    const isOnline = Boolean(u.online);
+                    const isMainAdmin = u.id === ADMIN_ID || u.email.toLowerCase() === ADMIN_EMAIL;
+                    const roleText = u.role === "admin" ? i18n[currentLang].adminRole : i18n[currentLang].memberRole;
+                    const lastSeenStr = u.lastSeen
+                        ? new Date(u.lastSeen).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                        : "-";
 
                     return `
-                        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm">
-                            <div class="flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <img src="${p.authorAvatar || "https://placehold.co/80x80/2563eb/ffffff?text=U"}" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="${p.authorName}" class="w-10 h-10 rounded-full object-cover shrink-0">
-                                    <div class="min-w-0">
-                                        <div class="flex items-center gap-2">
-                                            <h4 class="font-bold text-sm truncate">${p.authorName}</h4>
-                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.authorRole === "admin" ? "bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}">${roleLabel}</span>
-                                        </div>
-                                        <span class="text-[11px] text-slate-400">${timeStr}</span>
-                                    </div>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                            <td class="p-3.5">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img src="${u.avatar || "https://placehold.co/80x80/2563eb/ffffff?text=U"}" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="${u.name}" class="w-8 h-8 rounded-full object-cover shrink-0">
+                                    <span class="font-bold truncate">${u.name}</span>
                                 </div>
-                                ${canDelete ? `<button type="button" data-delete-post="${p.id}" class="btn-delete-post text-slate-400 hover:text-rose-500 p-2 transition"><i class="fa-solid fa-trash text-sm"></i></button>` : ""}
-                            </div>
-                            ${p.text ? `<p class="mt-3 text-sm leading-relaxed whitespace-pre-line">${p.text}</p>` : ""}
-                            ${mediaHtml}
-                        </article>
+                            </td>
+                            <td class="p-3.5 text-slate-600 dark:text-slate-300 font-mono text-[11px]">${u.email}</td>
+                            <td class="p-3.5">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.role === "admin" ? "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}">${roleText}</span>
+                            </td>
+                            <td class="p-3.5">
+                                <span class="inline-flex items-center gap-1.5 font-semibold ${isOnline ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"}">
+                                    <span class="w-2 h-2 rounded-full ${isOnline ? "bg-emerald-500" : "bg-slate-400"}"></span>
+                                    ${isOnline ? i18n[currentLang].online : i18n[currentLang].offline}
+                                </span>
+                            </td>
+                            <td class="p-3.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">${lastSeenStr}</td>
+                            <td class="p-3.5 text-center">
+                                ${isMainAdmin
+                                    ? `<span class="text-[10px] text-slate-400 font-bold">—</span>`
+                                    : `<button type="button" data-delete-user="${u.id}" class="btn-admin-delete-user px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 font-bold transition"><i class="fa-solid fa-trash"></i></button>`
+                                }
+                            </td>
+                        </tr>
                     `;
                 }).join("");
 
-                container.querySelectorAll(".btn-delete-post").forEach((btn) => {
+                tbody.querySelectorAll(".btn-admin-delete-user").forEach((btn) => {
                     btn.addEventListener("click", () => {
-                        const postId = btn.getAttribute("data-delete-post");
-                        allPosts = allPosts.filter((p) => p.id !== postId);
-                        saveLS(LS_KEYS.posts, allPosts);
-                        renderPosts();
-                        showToast(currentLang === "ar" ? "تم حذف المنشور" : "Post deleted", "info");
+                        const targetId = btn.getAttribute("data-delete-user");
+                        const target = allUsers.find((u) => u.id === targetId);
+                        if (!target) return;
+                        openConfirmModal(
+                            currentLang === "ar" ? "تأكيد حذف الحساب" : "Confirm Delete Account",
+                            currentLang === "ar" ? `هل أنت متأكد من حذف حساب "${target.name}" (${target.email}) نهائياً؟` : `Are you sure you want to permanently delete "${target.name}" (${target.email})?`,
+                            () => {
+                                allUsers = allUsers.filter((u) => u.id !== targetId);
+                                saveLS(LS_KEYS.users, allUsers);
+                                if (activePeerId === targetId) activePeerId = null;
+                                renderAdminDashboard();
+                                renderMembers();
+                                showToast(currentLang === "ar" ? "تم حذف الحساب بنجاح" : "Account deleted", "info");
+                            }
+                        );
                     });
                 });
             };
@@ -986,20 +1170,11 @@
                 btn.addEventListener("click", () => navigate(btn.getAttribute("data-view")));
             });
 
-            // Login Submit
-            document.getElementById("login-form").addEventListener("submit", (e) => {
-                e.preventDefault();
-                hideAuthAlert();
-                const email = document.getElementById("login-email").value.trim().toLowerCase();
-                const password = document.getElementById("login-password").value;
-
-                const found = allUsers.find((u) => u.email.toLowerCase() === email && u.password === password);
-                if (!found) {
-                    showAuthAlert(currentLang === "ar" ? "البريد الإلكتروني أو كلمة المرور غير صحيحة" : "Invalid email or password", "error");
-                    return;
-                }
-                showToast(currentLang === "ar" ? "أهلاً بك مجدداً!" : "Welcome back!", "success");
-                enterApp(found);
+            document.getElementById("admin-search-input")?.addEventListener("input", renderAdminDashboard);
+            document.getElementById("confirm-modal-cancel")?.addEventListener("click", closeConfirmModal);
+            document.getElementById("confirm-modal-ok")?.addEventListener("click", () => {
+                if (typeof confirmCallback === "function") confirmCallback();
+                closeConfirmModal();
             });
 
             // Sign Up Submit
@@ -1218,6 +1393,7 @@
                 activePeerId = null;
                 document.getElementById("app-shell").classList.add("hidden");
                 document.getElementById("auth-screen").classList.remove("hidden");
+                document.getElementById("nav-admin-btn")?.classList.add("hidden");
                 showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Logged out", "info");
             });
 
@@ -1279,14 +1455,18 @@
             };
             const app = initializeApp(firebaseConfig);
             const db = getFirestore(app);
+            if (window.elmansaSetCloudStatus) window.elmansaSetCloudStatus(true);
             window.elmansaCloudSync = async (colName, docId, data) => {
                 try {
                     await setDoc(doc(db, colName, docId), data);
+                    if (window.elmansaSetCloudStatus) window.elmansaSetCloudStatus(true);
                 } catch (err) {
+                    if (window.elmansaSetCloudStatus) window.elmansaSetCloudStatus(false);
                     console.warn("Background sync skipped:", err);
                 }
             };
         } catch (err) {
+            if (window.elmansaSetCloudStatus) window.elmansaSetCloudStatus(false);
             console.warn("Firebase optional sync disabled:", err);
         }
     </script>
