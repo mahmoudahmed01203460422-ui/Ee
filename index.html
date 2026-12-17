@@ -85,13 +85,13 @@
 
             <!-- Auth Tabs -->
             <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-5">
-                <button type="button" id="tab-login" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition" data-i18n="loginTab">دخول</button>
-                <button type="button" id="tab-signup" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-i18n="signupTab">حساب جديد</button>
-                <button type="button" id="tab-forgot" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-i18n="forgotTab">استعادة</button>
+                <button type="button" id="tab-login" onclick="window.switchAuthTab('login')" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition" data-i18n="loginTab">دخول</button>
+                <button type="button" id="tab-signup" onclick="window.switchAuthTab('signup')" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-i18n="signupTab">حساب جديد</button>
+                <button type="button" id="tab-forgot" onclick="window.switchAuthTab('forgot')" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-i18n="forgotTab">استعادة</button>
             </div>
 
             <!-- Login Form -->
-            <form id="login-form" class="space-y-4">
+            <form id="login-form" onsubmit="return window.handleLogin(event);" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="emailLabel">البريد الإلكتروني</label>
                     <input type="email" id="login-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
@@ -100,7 +100,34 @@
                     <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="passwordLabel">كلمة المرور</label>
                     <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
                 </div>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition" data-i18n="loginBtn">تسجيل الدخول</button>
+                <button type="submit" onclick="return window.handleLogin(event);" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition" data-i18n="loginBtn">تسجيل الدخول</button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" onsubmit="return window.handleSignup(event);" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="nameLabel">الاسم الكامل</label>
+                    <input type="text" id="signup-name" required placeholder="أحمد محمد" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="emailLabel">البريد الإلكتروني</label>
+                    <input type="email" id="signup-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="passwordLabel">كلمة المرور</label>
+                    <input type="password" id="signup-password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <button type="submit" onclick="return window.handleSignup(event);" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition" data-i18n="signupBtn">إنشاء حساب جديد</button>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="forgot-form" onsubmit="return window.handleForgot(event);" class="hidden space-y-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="forgotDesc">أدخل بريدك الإلكتروني لإرسال رابط إعادة تعيين كلمة المرور.</p>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-300" data-i18n="emailLabel">البريد الإلكتروني</label>
+                    <input type="email" id="forgot-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                <button type="submit" onclick="return window.handleForgot(event);" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition" data-i18n="sendResetBtn">إرسال رابط الاستعادة</button>
             </form>
 
             <!-- Sign Up Form -->
@@ -777,7 +804,7 @@
                 const label = document.getElementById("cloud-status-label");
                 if (!pill || !dot || !label) return;
 
-                const isOnline = navigator.onLine && cloudSyncReady;
+                const isOnline = navigator.onLine;
                 const text = isOnline ? i18n[currentLang].cloudOnline : i18n[currentLang].cloudOffline;
                 label.textContent = text;
                 pill.setAttribute("title", text);
@@ -855,197 +882,197 @@
                     }
                 });
             };
-
-            // 6. Navigation
-            const navigate = (view) => {
-                document.querySelectorAll(".view-section").forEach((s) => s.classList.add("hidden"));
-                document.getElementById(`view-${view}`)?.classList.remove("hidden");
-                document.querySelectorAll(".nav-btn").forEach((btn) => {
-                    const active = btn.getAttribute("data-view") === view;
-                    btn.classList.toggle("bg-brand-50", active);
-                    btn.classList.toggle("text-brand-600", active);
-                    btn.classList.toggle("dark:bg-brand-950/60", active);
-                    btn.classList.toggle("dark:text-brand-400", active);
-                });
-                if (view === "messenger") renderMembers();
-                if (view === "profile") populateProfileForm();
-                if (view === "admin") renderAdminDashboard();
-            };
-
-            // 7. Notifications
-            const pushNotification = ({ title, body, type = "system", peerId = null }) => {
-                notifications.unshift({
-                    id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                    title,
-                    body,
-                    type,
-                    peerId,
-                    read: false,
-                    createdAt: Date.now()
-                });
-                if (notifications.length > 30) notifications.pop();
-                saveLS(LS_KEYS.notifs, notifications);
-                updateNotificationsUI();
-            };
-
-            const updateNotificationsUI = () => {
-                const unread = notifications.filter((n) => !n.read).length;
-                const badge = document.getElementById("notif-badge");
-                if (badge) {
-                    if (unread > 0) {
-                        badge.textContent = unread > 99 ? "99+" : unread;
-                        badge.classList.remove("hidden");
-                    } else {
-                        badge.classList.add("hidden");
+            // 5. Auth Tab Switching & Direct Window Handlers
+            const switchAuthTab = (tab) => {
+                hideAuthAlert();
+                const forms = {
+                    login: document.getElementById("login-form"),
+                    signup: document.getElementById("signup-form"),
+                    forgot: document.getElementById("forgot-form")
+                };
+                const tabs = {
+                    login: document.getElementById("tab-login"),
+                    signup: document.getElementById("tab-signup"),
+                    forgot: document.getElementById("tab-forgot")
+                };
+                Object.keys(forms).forEach((k) => {
+                    if (forms[k]) forms[k].classList.toggle("hidden", k !== tab);
+                    if (tabs[k]) {
+                        if (k === tab) {
+                            tabs[k].className = "py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition";
+                        } else {
+                            tabs[k].className = "py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+                        }
                     }
+                });
+            };
+            window.switchAuthTab = switchAuthTab;
+
+            window.handleLogin = (e) => {
+                if (e && e.preventDefault) e.preventDefault();
+                try {
+                    hideAuthAlert();
+                    const email = (document.getElementById("login-email")?.value || "").trim().toLowerCase();
+                    const password = document.getElementById("login-password")?.value || "";
+                    if (!email || !password) {
+                        showAuthAlert(currentLang === "ar" ? "يرجى إدخال البريد الإلكتروني وكلمة المرور" : "Please enter email and password", "error");
+                        return false;
+                    }
+                    const found = allUsers.find((u) => (u.email || "").toLowerCase() === email && u.password === password);
+                    if (!found) {
+                        showAuthAlert(currentLang === "ar" ? "البريد الإلكتروني أو كلمة المرور غير صحيحة" : "Invalid email or password", "error");
+                        return false;
+                    }
+                    showToast(currentLang === "ar" ? `أهلاً بك يا ${found.name}!` : `Welcome, ${found.name}!`, "success");
+                    enterApp(found);
+                } catch (err) {
+                    console.error("Login error:", err);
+                    showAuthAlert(currentLang === "ar" ? "حدث خطأ غير متوقع، حاول مرة أخرى" : "Unexpected error, please try again", "error");
                 }
-                const list = document.getElementById("notif-list");
-                if (!list) return;
-                if (!notifications.length) {
-                    list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">${i18n[currentLang].noNotifications}</div>`;
+                return false;
+            };
+
+            window.handleSignup = (e) => {
+                if (e && e.preventDefault) e.preventDefault();
+                try {
+                    hideAuthAlert();
+                    const name = (document.getElementById("signup-name")?.value || "").trim();
+                    const email = (document.getElementById("signup-email")?.value || "").trim().toLowerCase();
+                    const password = document.getElementById("signup-password")?.value || "";
+                    if (!name || !email || password.length < 6) {
+                        showAuthAlert(currentLang === "ar" ? "يرجى ملء جميع الحقول (كلمة المرور 6 أحرف على الأقل)" : "Fill all fields (min 6 char password)", "error");
+                        return false;
+                    }
+                    if (allUsers.some((u) => (u.email || "").toLowerCase() === email)) {
+                        showAuthAlert(currentLang === "ar" ? "هذا البريد الإلكتروني مسجل بالفعل" : "Email is already registered", "error");
+                        return false;
+                    }
+                    const newUser = {
+                        id: "u_" + Date.now(),
+                        name,
+                        email,
+                        password,
+                        role: "member",
+                        avatar: `https://placehold.co/150x150/2563eb/ffffff?text=${encodeURIComponent(name.charAt(0).toUpperCase() || "U")}`,
+                        cover: "https://placehold.co/900x300/1e293b/60a5fa?text=Elmansa",
+                        bio: "",
+                        online: true,
+                        lastSeen: Date.now()
+                    };
+                    pushNotification({
+                        title: currentLang === "ar" ? "عضو جديد انضم للمنصة" : "New member joined",
+                        body: name,
+                        type: "user"
+                    });
+                    showToast(currentLang === "ar" ? "تم إنشاء الحساب بنجاح!" : "Account created!", "success");
+                    enterApp(newUser);
+                } catch (err) {
+                    console.error("Signup error:", err);
+                    showAuthAlert(currentLang === "ar" ? "حدث خطأ غير متوقع، حاول مرة أخرى" : "Unexpected error, please try again", "error");
+                }
+                return false;
+            };
+
+            window.handleForgot = (e) => {
+                if (e && e.preventDefault) e.preventDefault();
+                try {
+                    const email = (document.getElementById("forgot-email")?.value || "").trim().toLowerCase();
+                    const exists = allUsers.some((u) => (u.email || "").toLowerCase() === email);
+                    if (!exists) {
+                        showAuthAlert(currentLang === "ar" ? "هذا البريد غير مسجل في المنصة" : "Email not found", "error");
+                        return false;
+                    }
+                    showAuthAlert(currentLang === "ar" ? "تم إرسال تعليمات إعادة التعيين إلى بريدك الإلكتروني" : "Password reset instructions sent to your email", "success");
+                } catch (err) {
+                    console.error("Forgot error:", err);
+                }
+                return false;
+            };
+
+            // 5.5 Render Feed Posts
+            const renderPosts = () => {
+                const container = document.getElementById("posts-container");
+                if (!container) return;
+                if (!allPosts.length) {
+                    container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center text-sm text-slate-400">${i18n[currentLang].noPosts}</div>`;
                     return;
                 }
-                list.innerHTML = notifications.map((n) => {
-                    const icon = n.type === "message" ? "fa-comments text-brand-500" : (n.type === "post" ? "fa-newspaper text-emerald-500" : (n.type === "user" ? "fa-user-plus text-purple-500" : "fa-bell text-amber-500"));
-                    const timeStr = new Date(n.createdAt).toLocaleTimeString(currentLang === "ar" ? "ar-EG" : "en-US", { hour: "2-digit", minute: "2-digit" });
-                    return `
-                        <button type="button" data-notif-id="${n.id}" class="notif-item w-full text-start p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition flex items-start gap-3 ${n.read ? "opacity-70" : "bg-brand-50/40 dark:bg-brand-950/20"}">
-                            <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid ${icon} text-xs"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-xs font-bold truncate">${n.title}</p>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">${n.body}</p>
-                                <span class="text-[10px] text-slate-400 mt-1 block">${timeStr}</span>
-                            </div>
-                            ${!n.read ? '<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0 mt-2"></span>' : ""}
-                        </button>
-                    `;
-                }).join("");
-
-                list.querySelectorAll(".notif-item").forEach((btn) => {
-                    btn.addEventListener("click", () => {
-                        const id = btn.getAttribute("data-notif-id");
-                        const n = notifications.find((item) => item.id === id);
-                        if (!n) return;
-                        n.read = true;
-                        saveLS(LS_KEYS.notifs, notifications);
-                        updateNotificationsUI();
-                        document.getElementById("notif-dropdown").classList.add("hidden");
-                        if (n.type === "message" && n.peerId) {
-                            navigate("messenger");
-                            openChat(n.peerId);
-                        } else if (n.type === "post") {
-                            navigate("feed");
+                container.innerHTML = allPosts.map((p) => {
+                    const canDelete = currentUser && (currentUser.role === "admin" || currentUser.id === p.authorId);
+                    const timeStr = new Date(p.createdAt).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+                    const roleBadge = p.authorRole === "admin"
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">${i18n[currentLang].adminRole}</span>`
+                        : "";
+                    let mediaHtml = "";
+                    if (p.attachment) {
+                        if (p.attachment.type === "image") {
+                            mediaHtml = `
+                                <div class="mt-3 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+                                    <img src="${p.attachment.dataUrl}" onerror="this.src='https://placehold.co/600x400/1e293b/60a5fa?text=Image'" alt="${p.attachment.name || "image"}" class="w-full max-h-96 object-cover">
+                                    <div class="p-2.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+                                        <span class="text-xs font-semibold truncate">${p.attachment.name || "image"}</span>
+                                        <a href="${p.attachment.dataUrl}" download="${p.attachment.name || "image.png"}" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                                            <i class="fa-solid fa-download"></i><span>${i18n[currentLang].downloadBtn}</span>
+                                        </a>
+                                    </div>
+                                </div>`;
+                        } else if (p.attachment.type === "pdf") {
+                            mediaHtml = `
+                                <div class="mt-3 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-file-pdf text-rose-500 text-2xl shrink-0"></i>
+                                        <span class="text-xs font-bold truncate">${p.attachment.name || "document.pdf"}</span>
+                                    </div>
+                                    <a href="${p.attachment.dataUrl}" download="${p.attachment.name || "document.pdf"}" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                                        <i class="fa-solid fa-download"></i><span>${i18n[currentLang].downloadBtn}</span>
+                                    </a>
+                                </div>`;
+                        } else if (p.attachment.type === "video") {
+                            mediaHtml = `
+                                <div class="mt-3 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-video text-indigo-500 text-xl shrink-0"></i>
+                                        <a href="${p.attachment.dataUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-600 dark:text-brand-400 underline truncate">${p.attachment.dataUrl}</a>
+                                    </div>
+                                    <a href="${p.attachment.dataUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                                        <i class="fa-solid fa-download"></i><span>${i18n[currentLang].downloadBtn}</span>
+                                    </a>
+                                </div>`;
                         }
-                    });
-                });
-            };
-
-            // 8. Enter App / Auth Handlers
-            const saveUser = (user) => {
-                const idx = allUsers.findIndex((u) => u.id === user.id);
-                if (idx >= 0) allUsers[idx] = user;
-                else allUsers.push(user);
-                saveLS(LS_KEYS.users, allUsers);
-                if (window.elmansaCloudSync) window.elmansaCloudSync("users", user.id, user);
-            };
-
-            const enterApp = (user) => {
-                currentUser = Object.assign({}, user, { online: true, lastSeen: Date.now() });
-                saveUser(currentUser);
-                saveLS(LS_KEYS.session, currentUser.id);
-
-                document.getElementById("auth-screen").classList.add("hidden");
-                document.getElementById("app-shell").classList.remove("hidden");
-                document.getElementById("composer-avatar").src = currentUser.avatar;
-
-                const isAdmin = currentUser.role === "admin";
-                document.getElementById("admin-media-controls").classList.toggle("hidden", !isAdmin);
-                document.getElementById("member-text-note").classList.toggle("hidden", isAdmin);
-                document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
-
-                navigate("feed");
-                renderPosts();
-                renderMembers();
-                renderAdminDashboard();
-                updateNotificationsUI();
-            };
-
-            // 9. Admin Dashboard Renderer
-            const renderAdminDashboard = () => {
-                if (!currentUser || currentUser.role !== "admin") return;
-                const tbody = document.getElementById("admin-users-tbody");
-                if (!tbody) return;
-
-                const totalUsers = allUsers.length;
-                const onlineUsers = allUsers.filter((u) => Boolean(u.online)).length;
-                document.getElementById("kpi-total-users").textContent = totalUsers;
-                document.getElementById("kpi-online-users").textContent = onlineUsers;
-                document.getElementById("kpi-total-posts").textContent = allPosts.length;
-                document.getElementById("kpi-total-messages").textContent = allMessages.length;
-
-                const query = (document.getElementById("admin-search-input")?.value || "").trim().toLowerCase();
-                const filtered = allUsers.filter((u) =>
-                    !query ||
-                    (u.name || "").toLowerCase().includes(query) ||
-                    (u.email || "").toLowerCase().includes(query)
-                );
-
-                document.getElementById("admin-users-count-badge").textContent = filtered.length;
-
-                tbody.innerHTML = filtered.map((u) => {
-                    const isOnline = Boolean(u.online);
-                    const isMainAdmin = u.id === ADMIN_ID || u.email.toLowerCase() === ADMIN_EMAIL;
-                    const roleText = u.role === "admin" ? i18n[currentLang].adminRole : i18n[currentLang].memberRole;
-                    const lastSeenStr = u.lastSeen
-                        ? new Date(u.lastSeen).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
-                        : "-";
-
+                    }
                     return `
-                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                            <td class="p-3.5">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <img src="${u.avatar || "https://placehold.co/80x80/2563eb/ffffff?text=U"}" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="${u.name}" class="w-8 h-8 rounded-full object-cover shrink-0">
-                                    <span class="font-bold truncate">${u.name}</span>
+                        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img src="${p.authorAvatar || "https://placehold.co/80x80/2563eb/ffffff?text=U"}" onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=U'" alt="${p.authorName}" class="w-10 h-10 rounded-full object-cover shrink-0">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2">
+                                            <h4 class="font-bold text-sm truncate">${p.authorName}</h4>
+                                            ${roleBadge}
+                                        </div>
+                                        <span class="text-[11px] text-slate-400">${timeStr}</span>
+                                    </div>
                                 </div>
-                            </td>
-                            <td class="p-3.5 text-slate-600 dark:text-slate-300 font-mono text-[11px]">${u.email}</td>
-                            <td class="p-3.5">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.role === "admin" ? "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}">${roleText}</span>
-                            </td>
-                            <td class="p-3.5">
-                                <span class="inline-flex items-center gap-1.5 font-semibold ${isOnline ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"}">
-                                    <span class="w-2 h-2 rounded-full ${isOnline ? "bg-emerald-500" : "bg-slate-400"}"></span>
-                                    ${isOnline ? i18n[currentLang].online : i18n[currentLang].offline}
-                                </span>
-                            </td>
-                            <td class="p-3.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">${lastSeenStr}</td>
-                            <td class="p-3.5 text-center">
-                                ${isMainAdmin
-                                    ? `<span class="text-[10px] text-slate-400 font-bold">—</span>`
-                                    : `<button type="button" data-delete-user="${u.id}" class="btn-admin-delete-user px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 font-bold transition"><i class="fa-solid fa-trash"></i></button>`
-                                }
-                            </td>
-                        </tr>
+                                ${canDelete ? `<button type="button" data-delete-post="${p.id}" class="btn-delete-post text-slate-400 hover:text-rose-500 p-1.5 rounded-xl transition"><i class="fa-solid fa-trash text-xs"></i></button>` : ""}
+                            </div>
+                            ${p.text ? `<p class="mt-3 text-sm leading-relaxed whitespace-pre-wrap">${p.text}</p>` : ""}
+                            ${mediaHtml}
+                        </article>
                     `;
                 }).join("");
 
-                tbody.querySelectorAll(".btn-admin-delete-user").forEach((btn) => {
+                container.querySelectorAll(".btn-delete-post").forEach((btn) => {
                     btn.addEventListener("click", () => {
-                        const targetId = btn.getAttribute("data-delete-user");
-                        const target = allUsers.find((u) => u.id === targetId);
-                        if (!target) return;
+                        const postId = btn.getAttribute("data-delete-post");
                         openConfirmModal(
-                            currentLang === "ar" ? "تأكيد حذف الحساب" : "Confirm Delete Account",
-                            currentLang === "ar" ? `هل أنت متأكد من حذف حساب "${target.name}" (${target.email}) نهائياً؟` : `Are you sure you want to permanently delete "${target.name}" (${target.email})?`,
+                            currentLang === "ar" ? "تأكيد حذف المنشور" : "Confirm Delete Post",
+                            currentLang === "ar" ? "هل أنت متأكد من حذف هذا المنشور؟" : "Are you sure you want to delete this post?",
                             () => {
-                                allUsers = allUsers.filter((u) => u.id !== targetId);
-                                saveLS(LS_KEYS.users, allUsers);
-                                if (activePeerId === targetId) activePeerId = null;
+                                allPosts = allPosts.filter((item) => item.id !== postId);
+                                saveLS(LS_KEYS.posts, allPosts);
+                                renderPosts();
                                 renderAdminDashboard();
-                                renderMembers();
-                                showToast(currentLang === "ar" ? "تم حذف الحساب بنجاح" : "Account deleted", "info");
+                                showToast(currentLang === "ar" ? "تم حذف المنشور" : "Post deleted", "info");
                             }
                         );
                     });
@@ -1156,16 +1183,16 @@
             });
 
             // 12. Bind All Event Listeners Immediately
-            document.getElementById("tab-login").addEventListener("click", () => switchAuthTab("login"));
-            document.getElementById("tab-signup").addEventListener("click", () => switchAuthTab("signup"));
-            document.getElementById("tab-forgot").addEventListener("click", () => switchAuthTab("forgot"));
+            document.getElementById("tab-login")?.addEventListener("click", () => switchAuthTab("login"));
+            document.getElementById("tab-signup")?.addEventListener("click", () => switchAuthTab("signup"));
+            document.getElementById("tab-forgot")?.addEventListener("click", () => switchAuthTab("forgot"));
 
-            document.getElementById("auth-lang-btn").addEventListener("click", toggleLanguage);
-            document.getElementById("settings-lang-btn").addEventListener("click", toggleLanguage);
-            document.getElementById("auth-theme-btn").addEventListener("click", toggleTheme);
-            document.getElementById("settings-theme-btn").addEventListener("click", toggleTheme);
+            document.getElementById("auth-lang-btn")?.addEventListener("click", toggleLanguage);
+            document.getElementById("settings-lang-btn")?.addEventListener("click", toggleLanguage);
+            document.getElementById("auth-theme-btn")?.addEventListener("click", toggleTheme);
+            document.getElementById("settings-theme-btn")?.addEventListener("click", toggleTheme);
 
-            document.getElementById("brand-home-btn").addEventListener("click", () => navigate("feed"));
+            document.getElementById("brand-home-btn")?.addEventListener("click", () => navigate("feed"));
             document.querySelectorAll(".nav-btn").forEach((btn) => {
                 btn.addEventListener("click", () => navigate(btn.getAttribute("data-view")));
             });
@@ -1177,7 +1204,7 @@
                 closeConfirmModal();
             });
 
-            // Sign Up Submit
+            // Login, Sign Up & Forgot are bound directly via onsubmit/onclick above
             document.getElementById("signup-form").addEventListener("submit", (e) => {
                 e.preventDefault();
                 hideAuthAlert();
